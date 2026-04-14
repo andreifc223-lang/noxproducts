@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOX PRODUCTS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="assets/img/logo.jpg" alt="NOX Logo" class="header-logo">
+            <div class="header-title">
+                <h1>NOX PRODUCTS</h1>
+                <p>SISTEMA DE CRAFT - GERÊNCIA DE VENDAS</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-btn active" data-tab="armas">Armas</button>
+            <button class="nav-btn" data-tab="municoes">Munições</button>
+            <button class="nav-btn" data-tab="drogas">Drogas</button>
+            <button class="nav-btn" data-tab="outros">Outros</button>
+            <button class="nav-btn" data-tab="resumo">Resumo</button>
+            <button class="nav-btn" id="lock-btn" onclick="app.requestEditPassword()" title="Acesso Restrito">
+                <i class="fas fa-lock"></i>
+            </button>
+            <button class="nav-btn" id="edit-nav-btn" data-tab="editar" title="Editar Itens" style="display: none;">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="nav-btn" id="logout-nav-btn" onclick="app.logoutEdit()" title="Sair do Modo Edição" style="display: none; color: #DC3545;">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Content Area -->
+        <section class="content-area" id="content-area">
+            <!-- Armas Tab -->
+            <div class="tab-content active" id="armas-tab">
+                <h2>Armas</h2>
+                <div class="items-grid" id="armas-grid"><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('m4a1')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Fuzil M4A1</h3>
+                    
+                    <p class="item-price">Limpo: R$ 540.000,00 | Sujo: R$ 702.000,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a1" value="clean" checked="checked" onchange="app.toggleCleanDirty('m4a1', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a1" value="dirty" onchange="app.toggleCleanDirty('m4a1', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('m4a1')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('m4a1')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('m4a1')">MAX</button>
+                </div>
+            
+            
+            
+                <div class="materials-section">
+                    <div class="materials-header" onclick="app.toggleMaterials('m4a1')">
+                        <i class="fas fa-cog"></i> Materiais para Craft
+                        <i class="fas fa-chevron-down materials-arrow" id="arrow-m4a1" style="transform: rotate(180deg);"></i>
+                    </div>
+                    <div class="materials-list" id="materials-m4a1" style="display: block;">
+                        
+                            <div class="materials-base">
+                                <strong>Materiais por unidade:</strong>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">250x</span>
+                                        <span class="material-name">Alumínio</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">300x</span>
+                                        <span class="material-name">Cobres</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Fios de Cobre</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Tubos de Plástico</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">1x</span>
+                                        <span class="material-name">Corpo de Rifle</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">350x</span>
+                                        <span class="material-name">Borraca</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">537x</span>
+                                        <span class="material-name">Sucata de Metal</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Parafusos Pequenos</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Peças de Arma</span>
+                                    </div>
+                                
+                            </div>
+                        
+                    </div>
+                </div>
+            
+        </div><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('m4a4')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Fuzil M4A4</h3>
+                    
+                    <p class="item-price">Limpo: R$ 690.000,00 | Sujo: R$ 897.000,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a4" value="clean" checked="checked" onchange="app.toggleCleanDirty('m4a4', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a4" value="dirty" onchange="app.toggleCleanDirty('m4a4', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('m4a4')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('m4a4')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('m4a4')">MAX</button>
+                </div>
+            
+            
+            
+                <div class="materials-section">
+                    <div class="materials-header" onclick="app.toggleMaterials('m4a4')">
+                        <i class="fas fa-cog"></i> Materiais para Craft
+                        <i class="fas fa-chevron-down materials-arrow" id="arrow-m4a4" style="transform: rotate(180deg);"></i>
+                    </div>
+                    <div class="materials-list" id="materials-m4a4" style="display: block;">
+                        
+                            <div class="materials-base">
+                                <strong>Materiais por unidade:</strong>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">1x</span>
+                                        <span class="material-name">M4A1</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">225x</span>
+                                        <span class="material-name">Plásticos</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">225x</span>
+                                        <span class="material-name">Vidros</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">10x</span>
+                                        <span class="material-name">Engrenagens</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">1x</span>
+                                        <span class="material-name">Aprimoramento de Rifle</span>
+                                    </div>
+                                
+                            </div>
+                        
+                    </div>
+                </div>
+            
+        </div><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('m4a4-star')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Fuzil M4A4*</h3>
+                    <p class="item-note">ENTREGANDO UP DE FUZIL</p>
+                    <p class="item-price">Limpo: R$ 640.000,00 | Sujo: R$ 832.000,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a4-star" value="clean" checked="checked" onchange="app.toggleCleanDirty('m4a4-star', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-m4a4-star" value="dirty" onchange="app.toggleCleanDirty('m4a4-star', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('m4a4-star')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('m4a4-star')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('m4a4-star')">MAX</button>
+                </div>
+            
+            
+            
+        </div></div>
+            </div>
+
+            <!-- Munições Tab -->
+            <div class="tab-content" id="municoes-tab">
+                <h2>Munições</h2>
+                <div class="items-grid" id="municoes-grid"><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('c4-grande')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-bomb"></i>
+                </div>
+                <div class="item-info">
+                    <h3>C4 GRANDE</h3>
+                    
+                    <p class="item-price">Limpo: R$ 55.000,00 | Sujo: R$ 71.500,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-c4-grande" value="clean" checked="checked" onchange="app.toggleCleanDirty('c4-grande', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-c4-grande" value="dirty" onchange="app.toggleCleanDirty('c4-grande', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('c4-grande')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('c4-grande')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('c4-grande')">MAX</button>
+                </div>
+            
+            
+            
+                <div class="materials-section">
+                    <div class="materials-header" onclick="app.toggleMaterials('c4-grande')">
+                        <i class="fas fa-cog"></i> Materiais para Craft
+                        <i class="fas fa-chevron-down materials-arrow" id="arrow-c4-grande"></i>
+                    </div>
+                    <div class="materials-list" id="materials-c4-grande" style="display: none;">
+                        
+                            <div class="materials-base">
+                                <strong>Materiais por unidade:</strong>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">80x</span>
+                                        <span class="material-name">Cobres</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">13x</span>
+                                        <span class="material-name">Explosivos</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Fita Adesiva</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">5x</span>
+                                        <span class="material-name">Lixo Eletrônico</span>
+                                    </div>
+                                
+                            </div>
+                        
+                    </div>
+                </div>
+            
+        </div><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('placa-veicular')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Placa Veicular</h3>
+                    
+                    <p class="item-price">Limpo: R$ 10.000,00 | Sujo: R$ 13.000,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-placa-veicular" value="clean" checked="checked" onchange="app.toggleCleanDirty('placa-veicular', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-placa-veicular" value="dirty" onchange="app.toggleCleanDirty('placa-veicular', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('placa-veicular')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('placa-veicular')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('placa-veicular')">MAX</button>
+                </div>
+            
+            
+            
+                <div class="materials-section">
+                    <div class="materials-header" onclick="app.toggleMaterials('placa-veicular')">
+                        <i class="fas fa-cog"></i> Materiais para Craft
+                        <i class="fas fa-chevron-down materials-arrow" id="arrow-placa-veicular"></i>
+                    </div>
+                    <div class="materials-list" id="materials-placa-veicular" style="display: none;">
+                        
+                            <div class="materials-base">
+                                <strong>Materiais por unidade:</strong>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">66x</span>
+                                        <span class="material-name">Alumínios</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">2x</span>
+                                        <span class="material-name">Placas de Trânsito</span>
+                                    </div>
+                                
+                                    <div class="material-item">
+                                        <span class="material-quantity">2x</span>
+                                        <span class="material-name">Chapas de Metal</span>
+                                    </div>
+                                
+                            </div>
+                        
+                    </div>
+                </div>
+            
+        </div></div>
+            </div>
+
+            <!-- Drogas Tab -->
+            <div class="tab-content" id="drogas-tab">
+                <h2>Drogas</h2>
+                <div class="items-grid" id="drogas-grid"><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('crack-seringa')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-syringe"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Seringa de Crack</h3>
+                    
+                    <p class="item-price">Limpo: R$ 2.500,00 | Sujo: R$ 3.250,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-crack-seringa" value="clean" checked="checked" onchange="app.toggleCleanDirty('crack-seringa', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-crack-seringa" value="dirty" onchange="app.toggleCleanDirty('crack-seringa', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('crack-seringa')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('crack-seringa')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('crack-seringa')">MAX</button>
+                </div>
+            
+            
+            
+        </div><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('cocaina')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-capsules"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Cocaína</h3>
+                    
+                    <p class="item-price">Limpo: R$ 400,00 | Sujo: R$ 520,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-cocaina" value="clean" checked="checked" onchange="app.toggleCleanDirty('cocaina', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-cocaina" value="dirty" onchange="app.toggleCleanDirty('cocaina', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('cocaina')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('cocaina')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('cocaina')">MAX</button>
+                </div>
+            
+            
+            
+        </div><div class="item-card">
+            <button class="remove-btn" onclick="app.removeItem('metanfetamina')" title="Remover item">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="item-header">
+                <div class="item-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Metanfetamina</h3>
+                    
+                    <p class="item-price">Limpo: R$ 450,00 | Sujo: R$ 585,00</p>
+                </div>
+            </div>
+            <div class="clean-dirty-selector">
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-metanfetamina" value="clean" checked="checked" onchange="app.toggleCleanDirty('metanfetamina', true)">
+                    <span>Limpo</span>
+                </label>
+                <label class="clean-dirty-label">
+                    <input type="radio" name="clean-dirty-metanfetamina" value="dirty" onchange="app.toggleCleanDirty('metanfetamina', false)">
+                    <span>Sujo</span>
+                </label>
+            </div>
+            
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="app.decreaseQuantity('metanfetamina')">-</button>
+                    <span class="qty-display">0</span>
+                    <button class="qty-btn" onclick="app.increaseQuantity('metanfetamina')">+</button>
+                </div>
+                <div class="max-buttons">
+                    <button class="btn-max" onclick="app.setMaxQuantity('metanfetamina')">MAX</button>
+                </div>
+            
+            
+            
+        </div></div>
+            </div>
+
+            <!-- Outros Tab -->
+            <div class="tab-content" id="outros-tab">
+                <h2>Outros</h2>
+                <div class="items-grid" id="outros-grid"><p style="text-align: center; color: #999; padding: 20px;">Nenhum item nesta categoria</p></div>
+            </div>
+
+            <!-- Resumo Tab -->
+            <div class="tab-content" id="resumo-tab">
+                <h2>Resumo Detalhado</h2>
+                <div class="resumo-detalhado" id="resumo-detalhado"></div>
+            </div>
+
+            <!-- Editar Tab -->
+            <div class="tab-content restricted-only" id="editar-tab">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Editar Itens <small style="font-size: 14px; color: #999; font-weight: normal;">(Acesso Restrito)</small></h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="discord-webhook-global" placeholder="Webhook Discord URL" style="width: 300px; font-size: 12px; padding: 8px;">
+                        </div>
+                        <button class="btn btn-primary" onclick="app.addNewItem()">
+                            <i class="fas fa-plus"></i> Adicionar Novo Item
+                        </button>
+                        <button class="btn btn-secondary" onclick="app.logoutEdit()" style="padding: 8px 12px; font-size: 12px; background: #333; border: 1px solid #444;">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+                <div class="items-grid" id="edit-items-list"></div>
+            </div>
+        </section>
+
+        <!-- Right Summary Panel -->
+        <aside class="summary-panel">
+            <div class="total-display">
+                <h3>Total</h3>
+                <p class="total-value"><span style="color: #28A745;">R$</span> <span id="total-value">0,00</span></p>
+            </div>
+
+            <div class="discounts-section">
+                <h4>Tipo de Cliente</h4>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="discount" value="civil" checked="checked">
+                        <span>Civis</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="discount" value="cnpj">
+                        <span>CNPJ</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="discount" value="parceiro">
+                        <span>Parceiros</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="discount" value="alianca">
+                        <span>Alianças</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="shortcuts-section">
+                <h4>Alianças</h4>
+                <select id="shortcuts-select" onchange="app.handleShortcutChange(this)">
+                    <option value="">Selecione uma aliança...</option>
+                </select>
+            </div>
+
+            <div class="summary-table">
+                <h4>Resumo</h4>
+                <table>
+                    <tbody><tr>
+                        <td>Armas</td>
+                        <td class="value"><span style="color: #28A745;">R$</span> <span id="summary-armas">0,00</span></td>
+                    </tr>
+                    <tr>
+                        <td>Munições</td>
+                        <td class="value"><span style="color: #28A745;">R$</span> <span id="summary-municoes">0,00</span></td>
+                    </tr>
+                    <tr>
+                        <td>Drogas</td>
+                        <td class="value"><span style="color: #28A745;">R$</span> <span id="summary-drogas">0,00</span></td>
+                    </tr>
+                    <tr>
+                        <td>Outros</td>
+                        <td class="value"><span style="color: #28A745;">R$</span> <span id="summary-outros">0,00</span></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td class="value"><strong><span style="color: #28A745;">R$</span> <span id="summary-total">0,00</span></strong></td>
+                    </tr>
+                </tbody></table>
+            </div>
+
+            <div class="materials-summary-section">
+                <h4>Materiais Totais</h4>
+                <div class="materials-summary-list" id="materials-summary"><p style="text-align: center; color: #999; padding: 10px; font-size: 13px;">Selecione itens para ver os materiais</p></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="app.sendToDiscord()" style="background: linear-gradient(135deg, #5865F2, #4752C4); box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);">
+                    <i class="fab fa-discord"></i> Enviar para Discord
+                </button>
+                <button class="btn btn-primary btn-print" onclick="app.openCart()">
+                    <i class="fas fa-shopping-cart"></i> Carrinho
+                </button>
+                <button class="btn btn-secondary" onclick="app.resetAll()">
+                    <i class="fas fa-redo"></i> Resetar tudo
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modal para senha de edição -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-lock"></i> Acesso Restrito</h2>
+            <p style="margin-bottom: 20px; color: #ccc;">Digite a senha para acessar a edição de itens:</p>
+            <form id="password-form">
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="password-input" placeholder="Digite a senha" required="" autofocus="">
+                </div>
+                <div id="password-error" style="color: #DC3545; margin-bottom: 15px; display: none;">
+                    <i class="fas fa-exclamation-circle"></i> Senha incorreta!
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Acessar</button>
+                    <button type="button" class="btn btn-secondary" onclick="app.closePasswordModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2><i class="fas fa-shopping-cart"></i> Carrinho - NOX PRODUCTS</h2>
+                <span class="close" onclick="app.closeCart()">×</span>
+            </div>
+            <div id="cart-content" style="max-height: 70vh; overflow-y: auto; padding-right: 10px;">
+                <!-- Conteúdo do carrinho será inserido aqui -->
+            </div>
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #ddd; display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="app.closeCart()">
+                    <i class="fas fa-times"></i> Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content confirm-modal-content">
+            <h2 id="confirm-title">Confirmar</h2>
+            <p id="confirm-message">Tem certeza que deseja continuar?</p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="confirm-ok">OK</button>
+                <button type="button" class="btn btn-secondary" id="confirm-cancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para edição de item -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="app.closeEditModal()">×</span>
+            <h2>Editar Item</h2>
+            <form id="edit-form">
+                <div class="form-group">
+                    <label>Nome:</label>
+                    <input type="text" id="edit-name" required="">
+                </div>
+                <div class="form-group">
+                    <label>Categoria:</label>
+                    <select id="edit-category" required="">
+                        <option value="armas" selected="selected">Armas</option>
+                        <option value="municoes">Munições</option>
+                        <option value="drogas">Drogas</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Limite:</label>
+                    <input type="number" id="edit-limit" min="0" value="99" required="">
+                </div>
+                <div class="form-group">
+                    <label>Ícone (Font Awesome):</label>
+                    <input type="text" id="edit-icon" placeholder="fa-crosshairs">
+                </div>
+                <div class="form-group">
+                    <label>Nota (opcional):</label>
+                    <input type="text" id="edit-note" placeholder="Ex: ENTREGANDO UP DE FUZIL">
+                </div>
+                <hr style="margin: 20px 0; border: 1px solid #ddd;">
+                <h3 style="margin-bottom: 15px;">Preços por Tipo de Cliente</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>Civil - Limpo:</label>
+                        <input type="number" id="edit-price-civil-clean" step="0.01" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>Civil - Sujo:</label>
+                        <input type="number" id="edit-price-civil-dirty" step="0.01" required="">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>CNPJ - Limpo:</label>
+                        <input type="number" id="edit-price-cnpj-clean" step="0.01" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>CNPJ - Sujo:</label>
+                        <input type="number" id="edit-price-cnpj-dirty" step="0.01" required="">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>Parceiro - Limpo:</label>
+                        <input type="number" id="edit-price-parceiro-clean" step="0.01" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>Parceiro - Sujo:</label>
+                        <input type="number" id="edit-price-parceiro-dirty" step="0.01" required="">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label>Aliança - Limpo:</label>
+                        <input type="number" id="edit-price-alianca-clean" step="0.01" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>Aliança - Sujo:</label>
+                        <input type="number" id="edit-price-alianca-dirty" step="0.01" required="">
+                    </div>
+                </div>
+                <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px;">
+                    <label>Seleção Única:</label>
+                    <input type="checkbox" id="edit-single-select">
+                </div>
+                <div class="form-group">
+                    <label>ID (único):</label>
+                    <input type="text" id="edit-id" required="">
+                </div>
+                
+                <div class="materials-edit-section">
+                    <h3 style="margin-top: 0;"><i class="fas fa-cubes"></i> Materiais para Craft</h3>
+                    <p style="font-size: 12px; color: #888; margin-bottom: 10px;">Adicione ou edite os materiais necessários para criar 1 unidade deste item.</p>
+                    <div class="materials-edit-list" id="materials-edit-list">
+                        <!-- Linhas de materiais serão inseridas aqui pelo JS -->
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="app.addMaterialRow()" style="width: 100%; padding: 8px;">
+                        <i class="fas fa-plus"></i> Adicionar Material
+                    </button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="app.closeEditModal()">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="delete-btn" onclick="app.deleteItem()" style="display: none;">Excluir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+
+
+</body></html>
